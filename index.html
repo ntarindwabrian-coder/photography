@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NTARINDWA Capture | Professional Photography</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark: #121212;
+            --gray: #1e1e1e;
+            --light: #f4f4f4;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--dark); color: var(--light); line-height: 1.6; }
+
+        /* Navigation */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; background: rgba(18, 18, 18, 0.98);
+            position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid #333;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); text-decoration: none; letter-spacing: 2px; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { color: var(--light); text-decoration: none; font-weight: 600; transition: var(--transition); }
+        nav ul li a:hover { color: var(--gold); }
+
+        /* Hero */
+        .hero {
+            height: 70vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1600&q=80') center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 10px; }
+        .hero p { color: var(--gold); font-size: 1.2rem; }
+
+        /* Sections */
+        section { padding: 80px 8%; }
+        .section-title { text-align: center; margin-bottom: 50px; font-family: 'Playfair Display', serif; font-size: 2.5rem; }
+        .section-title span { color: var(--gold); }
+
+        /* --- NEW: GALLERY GRID (20 Images) --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-auto-rows: 250px;
+            gap: 15px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            filter: grayscale(30%);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+        .gallery-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(212, 175, 55, 0.2);
+            opacity: 0; transition: 0.3s;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* Services Cards */
+        .services-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card { background: var(--gray); padding: 40px; border-radius: 5px; text-align: center; border: 1px solid #333; transition: var(--transition); }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--gold); }
+        .service-card h3 { color: var(--gold); margin-bottom: 15px; }
+
+        /* Form */
+        .contact-form { max-width: 600px; margin: 0 auto; background: var(--gray); padding: 40px; border-radius: 8px; }
+        input, textarea { width: 100%; padding: 12px; background: #121212; border: 1px solid #444; color: white; margin-bottom: 20px; border-radius: 4px; }
+        button { background: var(--gold); color: black; padding: 15px; border: none; font-weight: bold; width: 100%; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #b8962d; }
+
+        footer { background: #0a0a0a; padding: 40px; text-align: center; border-top: 1px solid #333; margin-top: 50px; }
+
+        @media (max-width: 768px) { .hero h1 { font-size: 2.5rem; } nav ul { display: none; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">NTARINDWA's ART</a>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#gallery">Gallery/Images</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <h1 id="dynamic-heading">Capturing Life</h1>
+        <p>Premium Visual Storytelling</p>
+    </header>
+
+    <section id="gallery">
+        <h2 class="section-title">Our <span>Gallery/Images</span></h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://picsum.photos/id/10/500/500" alt="Work 1"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/20/500/500" alt="Work 2"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/30/500/500" alt="Work 3"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/40/500/500" alt="Work 4"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/50/500/500" alt="Work 5"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/60/500/500" alt="Work 6"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/70/500/500" alt="Work 7"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/80/500/500" alt="Work 8"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/90/500/500" alt="Work 9"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/100/500/500" alt="Work 10"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/110/500/500" alt="Work 11"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/120/500/500" alt="Work 12"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/130/500/500" alt="Work 13"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/140/500/500" alt="Work 14"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/150/500/500" alt="Work 15"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/160/500/500" alt="Work 16"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/170/500/500" alt="Work 17"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/180/500/500" alt="Work 18"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/190/500/500" alt="Work 19"><div class="gallery-overlay"></div></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/200/500/500" alt="Work 20"><div class="gallery-overlay"></div></div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Investment <span>Packages</span></h2>
+        <div class="services-container">
+            <article class="service-card">
+                <h3>Weddings</h3>
+                <p>Full day coverage + Luxury Album</p>
+                <p style="color:var(--gold); font-weight:bold; margin-top:10px;">$2,400</p>
+            </article>
+            <article class="service-card">
+                <h3>Portraits</h3>
+                <p>Corporate or Lifestyle Sessions</p>
+                <p style="color:var(--gold); font-weight:bold; margin-top:10px;">$350</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">What do you <span>Think</span></h2>
+        <form class="contact-form" id="contactForm">
+            <input type="text" id="name" placeholder="Name" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <textarea id="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 NTARINDWA Capture. Professional Excellence.</p>
+    </footer>
+
+    <script>
+        // 1. Form Validation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Thank you! Your message has been sent to Lumina Capture.");
+            this.reset();
+        });
+
+        // 2. Dynamic Text Heading
+        const heading = document.getElementById('dynamic-heading');
+        const phrases = ["Capturing Life", "Capturing Art", "Capturing You"];
+        let i = 0;
+        setInterval(() => {
+            heading.style.opacity = 0;
+            setTimeout(() => {
+                i = (i + 1) % phrases.length;
+                heading.innerText = phrases[i];
+                heading.style.opacity = 1;
+            }, 500);
+        }, 3000);
+
+        // 3. Simple Image Alert (Clicking an image)
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                alert("You are viewing a high-resolution masterpiece from our portfolio!");
+            });
+        });
+    </script>
+</body>
+</html>
